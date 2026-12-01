@@ -5,7 +5,7 @@
 # release tarballs but no container image.
 ARG NEMO_SPEECH_VERSION=0.3.0
 
-FROM docker.io/library/debian:trixie-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2 AS fetch
+FROM docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS fetch
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates curl \
     && rm -rf /var/lib/apt/lists/*
@@ -34,7 +34,7 @@ RUN set -eu; \
         "https://huggingface.co/$MODEL_REPO/resolve/$MODEL_REVISION/$MODEL_FILE"; \
     echo "$MODEL_SHA256  /models/$MODEL_FILE" | sha256sum -c -
 
-FROM docker.io/library/debian:trixie-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2
+FROM docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
 COPY --from=fetch /opt/nemo-speech /opt/nemo-speech
 COPY --from=fetch /models /models
 RUN ln -s /opt/nemo-speech/bin/nemo-speech /usr/local/bin/nemo-speech
